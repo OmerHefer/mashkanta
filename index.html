@@ -80,7 +80,7 @@
 
   <!-- Sticky Navigation Bar -->
   <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
-    <div class="max-w-2xl mx-auto px-3 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar" id="categoryNav">
+    <div class="max-w-2xl mx-auto px-3 py-2.5 flex items-center flex-wrap gap-2" id="categoryNav">
       <button onclick="selectCategory('all')" data-cat="all" class="cat-btn tab-active shrink-0 px-4 py-2 rounded-full text-sm font-bold border border-slate-200 transition">
         הכל
       </button>
@@ -104,6 +104,9 @@
       </button>
       <button onclick="selectCategory('payoff')" data-cat="payoff" class="cat-btn shrink-0 px-4 py-2 rounded-full text-sm font-semibold text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 transition">
         דוח יתרה לסילוק
+      </button>
+      <button onclick="selectCategory('recommended')" data-cat="recommended" class="cat-btn shrink-0 px-4 py-2 rounded-full text-sm font-semibold text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 transition">
+        המומלצים של עומר 2026
       </button>
     </div>
   </nav>
@@ -450,6 +453,19 @@
       <div id="bankDetails" class="border-t border-slate-200 pt-4"></div>
     </section>
 
+    <!-- 7. המומלצים של עומר -->
+    <section class="doc-section bg-white rounded-2xl border border-slate-200 p-5 shadow-sm" data-category="recommended" data-keywords="המומלצים של עומר ביטוחים אוריה יצחק שיש רוני אירלין יועץ פנסיוני איתן אחיטוב עיצוב פנים תהילה אינדיק מזוזות נגרות יוסף נייטה כלכלת משפחה אליס אהרוני רואת חשבון אורלי שליסר ליווי משקיעים מטר מרגלית צבע תיקונים אסף ארדיטי יועץ השקעות אדריאן ברסקה בדק בית נדב אביטן הובלות מיכאל">
+      <div class="flex items-start justify-between gap-3 mb-2">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">המומלצים של עומר</h2>
+          <p class="text-xs sm:text-sm text-slate-500">כולם נבחרו בקפידה (: תמסרו ד"ש חם ותעזרו לאנשים טובים להתפרנס בשמחה (:</p>
+        </div>
+        <span class="shrink-0 text-xs font-bold bg-blue-50 text-blue-900 px-2.5 py-1 rounded-lg">מומלצים</span>
+      </div>
+
+      <div id="recommendedList" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4"></div>
+    </section>
+
   </main>
 
   <!-- Floating WhatsApp Button -->
@@ -786,8 +802,55 @@
 
     document.getElementById('searchInput').addEventListener('input', filterContent);
 
+    
+    const recommendedPros = [
+      { role: 'ביטוחים', name: 'אוריה יצחק', phone: '972556661708' },
+      { role: 'שיש למטבח', name: 'רוני אירלין', phone: '972527271092' },
+      { role: 'יועץ פנסיוני', name: 'איתן אחיטוב', phone: '972527700599' },
+      { role: 'עיצוב פנים', name: 'תהילה אינדיק', phone: '972525814901' },
+      { role: 'מזוזות ונגרות אמן', name: 'יוסף נייטה', phone: '972546426757' },
+      { role: 'כלכלת משפחה', name: 'אליס אהרוני', phone: '972506692048' },
+      { role: 'רואת חשבון', name: 'אורלי שליסר', phone: '972506736621' },
+      { role: 'ליווי משקיעים', name: 'מטר מרגלית', phone: '972542023014' },
+      { role: "צבע תיקונים וכו'", name: 'אסף ארדיטי', phone: '972525255497' },
+      { role: 'יועץ השקעות', name: 'אדריאן ברסקה', phone: '972507590593' },
+      { role: 'בדק בית ובניין', name: 'נדב אביטן', phone: '972503860602' },
+      { role: 'הובלות', name: 'מיכאל', phone: '972525207804' }
+    ];
+
+    function buildProWhatsAppUrl(pro) {
+      const msg = encodeURIComponent(`היי ${pro.name}, הגעתי אליך דרך המומלצים של עומר חפר בנושא ${pro.role}`);
+      if (pro.phone && pro.phone.trim() !== '') {
+        const cleanPhone = pro.phone.replace(/[^0-9]/g, '');
+        return `https://wa.me/${cleanPhone}?text=${msg}`;
+      }
+      return `https://wa.me/972508920501?text=${encodeURIComponent(`היי עומר, אשמח לפרטי הקשר והוואטסאפ של ${pro.name} (${pro.role})`)}`;
+    }
+
+    function renderRecommended() {
+      const container = document.getElementById('recommendedList');
+      if (!container) return;
+      container.innerHTML = recommendedPros.map(pro => {
+        const hasPhone = pro.phone && pro.phone.trim() !== '';
+        return `
+          <div class="searchable-card border border-slate-200 rounded-xl p-3.5 bg-slate-50/70 flex items-center justify-between gap-3" data-keywords="${pro.role} ${pro.name} וואטסאפ מומלצים">
+            <div>
+              <div class="text-xs font-bold text-blue-900">${pro.role}</div>
+              <div class="text-sm sm:text-base font-extrabold text-slate-900">${pro.name}</div>
+            </div>
+            <a href="${buildProWhatsAppUrl(pro)}" target="_blank" rel="noopener noreferrer"
+               class="shrink-0 inline-flex items-center gap-1.5 ${hasPhone ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-white hover:bg-slate-100 text-slate-800 border border-slate-300'} font-bold text-xs px-3 py-2 rounded-xl transition shadow-sm">
+              <span>💬</span>
+              <span>${hasPhone ? 'וואטסאפ' : 'בקשת לינק'}</span>
+            </a>
+          </div>
+        `;
+      }).join('');
+    }
+
     // Initialize
     renderBanks();
+    renderRecommended();
   </script>
 </body>
 </html>
