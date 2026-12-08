@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מרכז המסמכים למשכנתא | עומר חפר</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Assistant', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .tab-active {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      border-color: #1e3a8a;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2);
+    }
+    .subtab-active {
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      border-color: #3b82f6;
+      font-weight: 700;
+    }
+    .bank-active {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      border-color: #1e3a8a;
+    }
+  </style>
+</head>
+<body class="pb-24">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-l from-blue-950 via-blue-900 to-slate-900 text-white pt-6 pb-8 px-4 shadow-md">
+    <div class="max-w-2xl mx-auto">
+      <div class="flex items-center justify-between mb-3">
+        <span class="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-sm border border-white/15 text-blue-100 text-xs font-semibold px-3 py-1 rounded-full">
+          <span>🏠</span> עומר חפר • ייעוץ משכנתאות
+        </span>
+        <span class="text-xs text-blue-200">ב"ה</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-1.5">
+        מרכז המסמכים למשכנתא
+      </h1>
+      <p class="text-blue-100 text-sm sm:text-base mb-5">
+        כל הקישורים וההנחיות להפקת מסמכים במקום אחד. נתקעתם? אני זמין לכם בוואטסאפ :)
+      </p>
+
+      <!-- Search Bar -->
+      <div class="relative">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="חיפוש מסמך או בנק (למשל: טאבו, פועלים, 830, עיון, אריאל)..."
+          class="w-full bg-white text-slate-900 placeholder-slate-400 rounded-2xl py-3.5 pr-11 pl-10 text-sm sm:text-base shadow-lg focus:outline-none focus:ring-4 focus:ring-blue-400/40"
+        />
+        <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-lg">🔍</span>
+        <button
+          id="clearSearchBtn"
+          onclick="clearSearch()"
+          class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-sm font-bold px-2 py-1"
+          aria-label="נקה חיפוש"
+        >✕</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Navigation Bar -->
+  <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-2xl mx-auto px-3 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar" id="categoryNav">
+      <button onclick="selectCategory('all')" data-cat="all" class="cat-btn tab-active shrink-0 px-4 py-2 rounded-full text-sm font-bold border border-slate-200 transition">
+        הכל
+      </button>
+      <button onclick="selectCategory('sefach')" data-cat="sefach" class="cat-btn shrink-0 px-4 py-2 rounded-full text-sm font-semibold text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 transition">
+        ספח
+      </button>
+      <button onclick="selectCategory('zakaut')" data-cat="zakaut" class="cat-btn shrink-0 px-4 py-2 rounded-full text-sm font-semibold text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 transition">
+        זכאות
+      </button>
+      <button onclick="selectCategory('rights')" data-cat="rights" class="cat-btn shrink-0 px-4 py-2 rounded-full text-sm font-semibold text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 transition">
+        רישום זכויות
+      </button>
+      <button onclick="selectCategory('property')" data-cat="property" class="cat-btn shrink-0 px-4 py-2 rounded-full text-sm font-semibold text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 transition">
+        זיהוי נכס
+      </button>
+      <button onclick="selectCategory('pledge')" data-cat="pledge" class="cat-btn shrink-0 px-4 py-2 rounded-full text-sm font-semibold text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 transition">
+        דוח עיון
+      </button>
+      <button onclick="selectCategory('credit')" data-cat="credit" class="cat-btn shrink-0 px-4 py-2 rounded-full text-sm font-semibold text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 transition">
+        דוח אשראי מלא
+      </button>
+      <button onclick="selectCategory('payoff')" data-cat="payoff" class="cat-btn shrink-0 px-4 py-2 rounded-full text-sm font-semibold text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 transition">
+        דוח יתרה לסילוק
+      </button>
+      <button onclick="selectCategory('recommended')" data-cat="recommended" class="cat-btn shrink-0 px-4 py-2 rounded-full text-sm font-semibold text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 transition">
+        המומלצים של עומר
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="max-w-2xl mx-auto px-4 pt-5 space-y-5" id="mainContainer">
+
+    <!-- Empty Search State -->
+    <div id="noResults" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-sm">
+      <div class="text-4xl mb-2">🔎</div>
+      <h3 class="text-lg font-bold text-slate-800 mb-1">לא נמצאו תוצאות תואמות</h3>
+      <p class="text-sm text-slate-500 mb-4">נסו לחפש מילה קצרה יותר או בחרו קטגוריה מהסרגל למעלה.</p>
+      <button onclick="clearSearch()" class="px-4 py-2 bg-blue-900 text-white rounded-xl text-sm font-bold">הצג הכל</button>
+    </div>
+
+    <!-- 1. ספח ת"ז דיגיטלי -->
+    <section class="doc-section bg-white rounded-2xl border border-slate-200 p-5 shadow-sm transition" data-category="sefach" data-keywords="ספח תעודת זהות תז דיגיטלי אזור אישי ממשלתי">
+      <div class="flex items-start justify-between gap-3 mb-2">
+        <h2 class="text-lg font-extrabold text-slate-900">ספח תעודת זהות דיגיטלי</h2>
+        <span class="shrink-0 text-xs font-bold bg-blue-50 text-blue-800 px-2.5 py-1 rounded-lg">ספח</span>
+      </div>
+      <p class="text-sm text-slate-600 mb-4">
+        הנפקה מיידית של ספח תעודת זהות מעודכן דרך האזור האישי הממשלתי (Gov.il).
+      </p>
+      <a href="https://www.gov.il/he/service/renew_id_appendix" target="_blank" rel="noopener noreferrer"
+         class="w-full inline-flex items-center justify-center gap-2 bg-blue-900 hover:bg-blue-800 text-white font-bold text-sm py-3 px-4 rounded-xl transition shadow-sm">
+        <span>מעבר להנפקת ספח ת"ז דיגיטלי</span>
+        <span>↗</span>
+      </a>
+    </section>
+
+    <!-- 2. זכאות -->
+    <section class="doc-section space-y-3" data-category="zakaut" data-keywords="זכאות תצהיר אחים אישור מהלך שירות צבאי טופס 830 שירות לאומי צהל">
+      <div class="flex items-center gap-2 px-1">
+        <span class="text-base font-extrabold text-slate-800">מסמכי זכאות</span>
+        <span class="text-xs text-slate-400">•</span>
+        <span class="text-xs text-slate-500">למי שמממש זכאות משרד השיכון</span>
+      </div>
+
+      <!-- תצהיר אחים -->
+      <div class="searchable-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm" data-keywords="תצהיר אחים זכאות משרד השיכון לווים">
+        <div class="flex items-start justify-between gap-3 mb-2">
+          <h3 class="text-base font-extrabold text-slate-900">תצהיר אחים</h3>
+          <span class="shrink-0 text-xs font-bold bg-emerald-50 text-emerald-800 px-2.5 py-1 rounded-lg">זכאות</span>
+        </div>
+        <div class="bg-amber-50 border border-amber-200/80 rounded-xl p-3 text-xs sm:text-sm text-amber-950 mb-4 space-y-1">
+          <p>• יש לציין <strong>רק אחים שגרים בארץ</strong> (אחים שנפטרו גם נספרים).</p>
+          <p>• <strong>כל אחד מהלווים</strong> ממלא וחותם על טופס נפרד.</p>
+        </div>
+        <a href="https://www.gov.il/BlobFolder/guide/mortgage_guide/he/sb012_1.pdf" target="_blank" rel="noopener noreferrer"
+           class="w-full inline-flex items-center justify-center gap-2 bg-blue-900 hover:bg-blue-800 text-white font-bold text-sm py-3 px-4 rounded-xl transition">
+          <span>הורדת טופס תצהיר אחים (PDF)</span>
+          <span>↗</span>
+        </a>
+      </div>
+
+      <!-- אישור על מהלך שירות צבאי -->
+      <div class="searchable-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm" data-keywords="אישור על מהלך שירות צבאי טופס 830 צהל אישורים">
+        <div class="flex items-start justify-between gap-3 mb-2">
+          <h3 class="text-base font-extrabold text-slate-900">אישור על מהלך שירות צבאי (טופס 830)</h3>
+          <span class="shrink-0 text-xs font-bold bg-emerald-50 text-emerald-800 px-2.5 py-1 rounded-lg">זכאות</span>
+        </div>
+        <div class="bg-amber-50 border border-amber-200/80 rounded-xl p-3 text-xs sm:text-sm text-amber-950 mb-4">
+          💡 שימו לב: מספר הטופס המבוקש במערכת הוא <strong>830 — "אישור על מהלך שירות צבאי"</strong> (לא תעודת שחרור רגילה).
+        </div>
+        <a href="https://ishurim.prat.idf.il/ords/r/hr/ishurim/%D7%91%D7%99%D7%AA" target="_blank" rel="noopener noreferrer"
+           class="w-full inline-flex items-center justify-center gap-2 bg-blue-900 hover:bg-blue-800 text-white font-bold text-sm py-3 px-4 rounded-xl transition">
+          <span>מעבר לאתר אישורים צה"ל (טופס 830)</span>
+          <span>↗</span>
+        </a>
+      </div>
+
+      <!-- אישור על מהלך שירות לאומי -->
+      <div class="searchable-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm" data-keywords="אישור על מהלך שירות לאומי אזרחי סיום">
+        <div class="flex items-start justify-between gap-3 mb-2">
+          <h3 class="text-base font-extrabold text-slate-900">אישור על מהלך שירות לאומי</h3>
+          <span class="shrink-0 text-xs font-bold bg-emerald-50 text-emerald-800 px-2.5 py-1 rounded-lg">זכאות</span>
+        </div>
+        <p class="text-sm text-slate-600 mb-4">
+          הפקת אישור סיום/מהלך שירות לאומי-אזרחי דרך אתר השירות הממשלתי (או דרך הגוף המוכר בו בוצע השירות).
+        </p>
+        <a href="https://www.gov.il/he/pages/sium_sherut_leumi" target="_blank" rel="noopener noreferrer"
+           class="w-full inline-flex items-center justify-center gap-2 bg-blue-900 hover:bg-blue-800 text-white font-bold text-sm py-3 px-4 rounded-xl transition">
+          <span>מעבר להנפקת אישור שירות לאומי</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. רישום זכויות -->
+    <section class="doc-section bg-white rounded-2xl border border-slate-200 p-5 shadow-sm" data-category="rights" data-keywords="רישום זכויות נסח טאבו מרוכז אפוסטיל רמי אישור זכויות בר רשות הסתדרות ציונית חטיבה להתיישבות טופס 7 7א מנהל אזרחי יוש טאבו ירדני אריאל שומרון ספר דף כפר">
+      <div class="flex items-start justify-between gap-3 mb-2">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">רישום זכויות בנכס</h2>
+          <p class="text-xs sm:text-sm text-slate-500">בחרו היכן רשומות הזכויות של הנכס כדי לקבל הנחיות מדויקות:</p>
+        </div>
+        <span class="shrink-0 text-xs font-bold bg-indigo-50 text-indigo-800 px-2.5 py-1 rounded-lg">רישום זכויות</span>
+      </div>
+
+      <!-- Sub-selector Buttons -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 my-4" id="rightsSelector">
+        <button onclick="selectRightType('tabu')" data-right="tabu" class="right-btn subtab-active py-2.5 px-3 rounded-xl border border-slate-200 text-xs sm:text-sm text-center transition">
+          טאבו
+        </button>
+        <button onclick="selectRightType('rmi')" data-right="rmi" class="right-btn py-2.5 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm text-center transition">
+          רמ"י
+        </button>
+        <button onclick="selectRightType('histadrut')" data-right="histadrut" class="right-btn py-2.5 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm text-center transition">
+          בר רשות (הסתדרות)
+        </button>
+        <button onclick="selectRightType('minhal')" data-right="minhal" class="right-btn py-2.5 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm text-center transition">
+          מנהל אזרחי
+        </button>
+        <button onclick="selectRightType('jordan')" data-right="jordan" class="right-btn col-span-2 sm:col-span-2 py-2.5 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm text-center transition">
+          טאבו ירדני (אריאל)
+        </button>
+      </div>
+
+      <!-- Dynamic Right Content Panels -->
+      <div class="border-t border-slate-100 pt-4">
+
+        <!-- טאבו -->
+        <div id="right-panel-tabu" class="right-panel space-y-3">
+          <h3 class="text-base font-extrabold text-slate-900">נסח טאבו</h3>
+          <div class="bg-amber-50 border border-amber-200/80 rounded-xl p-3 text-xs sm:text-sm text-amber-950">
+            💡 שימו לב: יש להפיק <strong>נסח מרוכז ללא אפוסטיל</strong> (לפי גוש וחלקה).
+          </div>
+          <a href="https://www.gov.il/he/service/land_registration_extract" target="_blank" rel="noopener noreferrer"
+             class="w-full inline-flex items-center justify-center gap-2 bg-blue-900 hover:bg-blue-800 text-white font-bold text-sm py-3 px-4 rounded-xl transition">
+            <span>מעבר להפקת נסח טאבו</span>
+            <span>↗</span>
+          </a>
+        </div>
+
+        <!-- רמ"י -->
+        <div id="right-panel-rmi" class="right-panel hidden space-y-3">
+          <h3 class="text-base font-extrabold text-slate-900">רשות מקרקעי ישראל (רמ"י)</h3>
+          <p class="text-sm text-slate-600">
+            יש להיכנס לאזור האישי ב<strong>"רמ"י שלי"</strong> ולהזמין <strong>אישור זכויות בנכס</strong> (נשלח לאזור האישי / למייל).
+          </p>
+          <a href="https://www.gov.il/he/service/rights-approval-request" target="_blank" rel="noopener noreferrer"
+             class="w-full inline-flex items-center justify-center gap-2 bg-blue-900 hover:bg-blue-800 text-white font-bold text-sm py-3 px-4 rounded-xl transition">
+            <span>כניסה לרמ"י שלי להזמנת אישור זכויות</span>
+            <span>↗</span>
+          </a>
+        </div>
+
+        <!-- בר רשות (הסתדרות ציונית) -->
+        <div id="right-panel-histadrut" class="right-panel hidden space-y-4">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900 mb-1">בר רשות — החטיבה להתיישבות (ההסתדרות הציונית)</h3>
+            <p class="text-xs sm:text-sm text-slate-500">בחרו את סוג העסקה הרלוונטי עבורכם:</p>
+          </div>
+
+          <!-- מסלול 1 -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-blue-900 text-white text-xs font-extrabold flex items-center justify-center">1</span>
+              <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">שיעבוד נכס קיים / רכישה מקבלן — טופס 7</h4>
+            </div>
+            <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 pr-2">
+              <li>• יש לצרף <strong>טופס 7</strong> חתום ע"י היישוב + <strong>בקשה להתחייבות לרישום משכנתא</strong> (המסמך מהבנק).</li>
+              <li>• לשלם אגרה באתר החטיבה: <strong>אגרות החטיבה &gt; עסקאות &gt; מתן התחייבות לרישום משכנתא</strong>.</li>
+              <li>• לשלוח במייל לפקיד הרלוונטי לפי הרשימה באתר ההסתדרות (ולציין עבור איזה נכס מבקשים).</li>
+            </ul>
+          </div>
+
+          <!-- מסלול 2 -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-blue-900 text-white text-xs font-extrabold flex items-center justify-center">2</span>
+              <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">רכישה יד שנייה — טופס 7א</h4>
+            </div>
+            <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 pr-2">
+              <li>• יש לצרף <strong>טופס 7א</strong> חתום ע"י המוכרים והיישוב + <strong>בקשה להתחייבות לרישום משכנתא</strong>.</li>
+              <li>• לשלוח במייל לפקיד הרלוונטי באתר ההסתדרות; בסיום הרישום אוספים את המסמכים המקוריים מהתיבה ומוסרים להם את המקור.</li>
+            </ul>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+            <a href="https://www.hityashvut.org.il/%D7%97%D7%95%D7%96%D7%99%D7%9D-%D7%95%D7%91%D7%98%D7%97%D7%95%D7%A0%D7%95%D7%AA-2-3-2/" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-1.5 bg-blue-900 hover:bg-blue-800 text-white font-bold text-xs sm:text-sm py-3 px-3 rounded-xl transition text-center">
+              <span>טפסי 7 ו-7א</span>
+              <span>↗</span>
+            </a>
+            <a href="https://www.hityashvut.org.il/%d7%97%d7%95%d7%96%d7%99%d7%9d-%d7%95%d7%91%d7%98%d7%97%d7%95%d7%a0%d7%95%d7%aa-2-2/" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-300 font-bold text-xs sm:text-sm py-3 px-3 rounded-xl transition text-center">
+              <span>רשימת פקידים</span>
+              <span>↗</span>
+            </a>
+            <a href="https://ecom.gov.il/counterspa/home/30/0?language=he" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-300 font-bold text-xs sm:text-sm py-3 px-3 rounded-xl transition text-center">
+              <span>תשלום אגרה</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- מנהל אזרחי -->
+        <div id="right-panel-minhal" class="right-panel hidden space-y-3">
+          <h3 class="text-base font-extrabold text-slate-900">מנהל אזרחי (מרחב יו"ש)</h3>
+          <p class="text-sm text-slate-600">
+            יש להיכנס לאזור האישי ב<strong>"רמ"י שלי — מרחב יו"ש"</strong> ולהזמין <strong>אישור זכויות בנכס</strong>.
+          </p>
+          <a href="https://www.gov.il/he/service/rights-approval-request" target="_blank" rel="noopener noreferrer"
+             class="w-full inline-flex items-center justify-center gap-2 bg-blue-900 hover:bg-blue-800 text-white font-bold text-sm py-3 px-4 rounded-xl transition">
+            <span>מעבר לרמ"י שלי מרחב יו"ש (אישור זכויות)</span>
+            <span>↗</span>
+          </a>
+        </div>
+
+        <!-- טאבו ירדני (אריאל) -->
+        <div id="right-panel-jordan" class="right-panel hidden space-y-3">
+          <h3 class="text-base font-extrabold text-slate-900">טאבו ירדני (אריאל)</h3>
+          <p class="text-sm text-slate-700 font-semibold">
+            אפשר להוציא נסח ולרשום משכנתאות באופן ידני או מקוון (תדרוך מלא מופיע באתר).
+          </p>
+
+          <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-3.5 text-xs sm:text-sm text-slate-800 space-y-1">
+            <p class="font-extrabold text-blue-950">מי יכול לבקש נסח? (רק מי שקשור ישירות לנכס):</p>
+            <ul class="space-y-1 pr-2">
+              <li>• הבעלים הרשום של הנכס</li>
+              <li>• מי שיש לו משכנתה על הנכס</li>
+              <li>• מי שהולך להיות הבעלים בתהליך רכישה</li>
+              <li>• מי שמייצג את אחד מאלה עם ייפוי כוח</li>
+            </ul>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs sm:text-sm text-amber-950 space-y-1.5">
+            <p class="font-extrabold">כל מי שמגיש בקשה צריך להכין את המסמכים האלה:</p>
+            <ul class="space-y-1 pr-2">
+              <li>• <strong>פרטי הנכס</strong> (אחד מהבאים — ניתן לאתר במסמכי הקנייה הקודמת או בהסכם המכר):
+                <br><span class="text-xs text-amber-900 pr-3">— מספר ספר, מספר דף ושם הכפר</span>
+                <br><span class="text-xs text-amber-900 pr-3">— מספר גוש, מספר חלקה ושם היישוב</span>
+              </li>
+              <li>• <strong>טופס בקשה</strong> להוצאת נסח טאבו חתום</li>
+              <li>• <strong>צילום תעודת הזהות</strong></li>
+              <li>• <strong>הוכחת קשר לנכס</strong> (אם המגיש אינו הבעלים הרשומים): ייפוי כוח מהבעלים, צו ירושה, או כל מסמך אחר שמוכיח קשר לנכס.</li>
+            </ul>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+            <a href="https://www.gov.il/he/service/land_registration_extract_samaria" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2 bg-blue-900 hover:bg-blue-800 text-white font-bold text-sm py-3 px-4 rounded-xl transition">
+              <span>הוצאת אישור זכויות באתר</span>
+              <span>↗</span>
+            </a>
+            <a href="https://www.gov.il/BlobFolder/service/land_registration_extract_samaria/he/LandRegistrationExtractAriel.docx" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-300 font-bold text-sm py-3 px-4 rounded-xl transition">
+              <span>הורדת טופס הבקשה (Word)</span>
+              <span>⬇</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. זיהוי נכס -->
+    <section class="doc-section bg-white rounded-2xl border border-slate-200 p-5 shadow-sm" data-category="property" data-keywords="זיהוי נכס תשריט בית משותף רשם הבתים המשותפים גוש חלקה תת חלקה">
+      <div class="flex items-start justify-between gap-3 mb-2">
+        <h2 class="text-lg font-extrabold text-slate-900">תשריט בית משותף</h2>
+        <span class="shrink-0 text-xs font-bold bg-purple-50 text-purple-800 px-2.5 py-1 rounded-lg">זיהוי נכס</span>
+      </div>
+      <p class="text-sm text-slate-600 mb-4">
+        הפקת תשריט בית משותף מרשם הבתים המשותפים לפי <strong>גוש, חלקה ותת-חלקה</strong> (נדרש לרוב עבור שמאות).
+      </p>
+      <a href="https://fileextractor.justice.gov.il/tabu" target="_blank" rel="noopener noreferrer"
+         class="w-full inline-flex items-center justify-center gap-2 bg-blue-900 hover:bg-blue-800 text-white font-bold text-sm py-3 px-4 rounded-xl transition">
+        <span>מעבר לרשם הבתים המשותפים</span>
+        <span>↗</span>
+      </a>
+    </section>
+
+    <!-- 5. דוח עיון -->
+    <section class="doc-section bg-white rounded-2xl border border-slate-200 p-5 shadow-sm" data-category="pledge" data-keywords="דוח עיון דוחות עיון רשם המשכונות חייב משכונות פעילים תעודת זהות ישראלית">
+      <div class="flex items-start justify-between gap-3 mb-2">
+        <h2 class="text-lg font-extrabold text-slate-900">דוחות עיון — רשם המשכונות</h2>
+        <span class="shrink-0 text-xs font-bold bg-rose-50 text-rose-800 px-2.5 py-1 rounded-lg">דוח עיון</span>
+      </div>
+      <div class="bg-amber-50 border border-amber-200/80 rounded-xl p-3 text-xs sm:text-sm text-amber-950 mb-4">
+        💡 שימו לב: יש להוציא דוח עיון לפי <strong>"חייב"</strong> (עם תעודת זהות ישראלית) ולסמן <strong>"משכונות פעילים"</strong>.
+      </div>
+      <a href="https://www.gov.il/he/service/pawn_perusal" target="_blank" rel="noopener noreferrer"
+         class="w-full inline-flex items-center justify-center gap-2 bg-blue-900 hover:bg-blue-800 text-white font-bold text-sm py-3 px-4 rounded-xl transition">
+        <span>מעבר לרשם המשכונות להפקת דוח עיון</span>
+        <span>↗</span>
+      </a>
+    </section>
+
+    <!-- 5.5. דוח אשראי מלא -->
+    <section class="doc-section bg-white rounded-2xl border border-slate-200 p-5 shadow-sm" data-category="credit" data-keywords="דוח אשראי מלא ריכוז נתונים בנק ישראל מערכת נתוני אשראי creditdata 6194">
+      <div class="flex items-start justify-between gap-3 mb-2">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">דוח אשראי מלא (דוח ריכוז נתונים)</h2>
+          <p class="text-xs sm:text-sm text-slate-500">הנפקה חינמית ומיידית למייל דרך מערכת נתוני האשראי של בנק ישראל:</p>
+        </div>
+        <span class="shrink-0 text-xs font-bold bg-amber-100 text-amber-900 px-2.5 py-1 rounded-lg">אשראי</span>
+      </div>
+
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 my-4 space-y-2 text-xs sm:text-sm text-slate-800">
+        <ol class="space-y-2 list-decimal list-inside leading-relaxed">
+          <li>נכנסים לאתר מערכת נתוני האשראי (קישור למטה).</li>
+          <li>לוחצים על כניסה למערכת נתוני אשראי ומבצעים התחברות (<strong>כפתור כתום משמאל למעלה</strong>).</li>
+          <li>בסרגל העליון לוחצים על <strong>"פעולות"</strong>.</li>
+          <li>לוחצים על <strong>הזמנת דוח &gt; המשך</strong>.</li>
+          <li>לוחצים על <strong>דוח ריכוז נתונים</strong> וגוללים עד תחתית הדף — שם לוחצים על כפתור <strong>"המשך"</strong>.</li>
+          <li>בוחרים: <strong>דוח בעברית, 3 שנים, במייל, PDF</strong> — ושמים לב שעלות הדוח היא <strong>0 ש"ח</strong>.</li>
+          <li>תוך כמה דקות הדוח אצלכם במייל.</li>
+        </ol>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <a href="https://www.creditdata.org.il/" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center justify-center gap-2 bg-blue-900 hover:bg-blue-800 text-white font-bold text-sm py-3 px-4 rounded-xl transition shadow-sm">
+          <span>כניסה למערכת נתוני אשראי</span>
+          <span>↗</span>
+        </a>
+        <a href="tel:*6194"
+           class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3 px-4 rounded-xl transition shadow-sm">
+          <span>📞 לא הסתדרתם? מוקד *6194</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 6. דוח יתרה לסילוק -->
+    <section class="doc-section bg-white rounded-2xl border border-slate-200 p-5 shadow-sm" data-category="payoff" data-keywords="דוח יתרה לסילוק ריכוז יתרות מחזור משכנתא לאומי מזרחי טפחות פועלים דיסקונט מרכנתיל בינלאומי אוצר החייל מסד פאגי ירושלים כלל מימון">
+      <div class="flex items-start justify-between gap-3 mb-2">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">דוח יתרה לסילוק (למחזור משכנתא)</h2>
+          <p class="text-xs sm:text-sm text-slate-500">בחרו את הבנק שבו מתנהלת המשכנתא לקבלת הוראות מדויקות וחיוג למוקד:</p>
+        </div>
+        <span class="shrink-0 text-xs font-bold bg-sky-50 text-sky-800 px-2.5 py-1 rounded-lg">יתרות</span>
+      </div>
+
+      <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 text-xs text-slate-600 mb-4">
+        ℹ️ מופיע לעיתים בשם "דוח ריכוז יתרות" / "אישור יתרות משכנתא". הבנק מחויב לספק את הדוח תוך 2 ימי עסקים.
+      </div>
+
+      <!-- Banks Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-4" id="bankGrid"></div>
+
+      <!-- Selected Bank Details -->
+      <div id="bankDetails" class="border-t border-slate-200 pt-4"></div>
+    </section>
+
+    <!-- 7. המומלצים של עומר -->
+    <section class="doc-section bg-white rounded-2xl border border-slate-200 p-5 shadow-sm" data-category="recommended" data-keywords="המומלצים של עומר ביטוחים אוריה יצחק שיש רוני אירלין יועץ פנסיוני איתן אחיטוב עיצוב פנים תהילה אינדיק מזוזות נגרות יוסף נייטה כלכלת משפחה אליס אהרוני רואת חשבון אורלי שליסר ליווי משקיעים מטר מרגלית צבע תיקונים אסף ארדיטי יועץ השקעות אדריאן ברסקה בדק בית נדב אביטן הובלות מיכאל">
+      <div class="flex items-start justify-between gap-3 mb-2">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">המומלצים של עומר</h2>
+          <p class="text-xs sm:text-sm text-slate-500">כולם נבחרו בקפידה (: תמסרו ד"ש חם ותעזרו לאנשים טובים להתפרנס בשמחה (:</p>
+        </div>
+        <span class="shrink-0 text-xs font-bold bg-blue-50 text-blue-900 px-2.5 py-1 rounded-lg">מומלצים</span>
+      </div>
+
+      <div id="recommendedList" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4"></div>
+    </section>
+
+  </main>
+
+  <!-- Floating WhatsApp Button -->
+  <a
+    href="https://wa.me/972508920501?text=%D7%94%D7%99%D7%99%20%D7%A2%D7%95%D7%9E%D7%A8%2C%20%D7%A0%D7%9B%D7%A0%D7%A1%D7%AA%D7%99%20%D7%9C%D7%9E%D7%A8%D7%9B%D7%96%20%D7%94%D7%9E%D7%A1%D7%9E%D7%9B%D7%99%D7%9D%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A2%D7%96%D7%A8%D7%94%20%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%AA%20%D7%9E%D7%A1%D7%9E%D7%9A"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:w-auto z-40 flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm py-3.5 px-5 rounded-full shadow-xl transition transform hover:-translate-y-0.5"
+  >
+    <span class="text-lg">💬</span>
+    <span>הסתבכתם? שלחו לי הודעה בוואטסאפ</span>
+  </a>
+
+  <script>
+    const banksData = [
+      {
+        id: 'mizrahi',
+        name: 'מזרחי טפחות',
+        phone: '*8860',
+        tel: 'tel:*8860',
+        hours: "א'-ה' 08:00–18:30 | ו' 08:00–13:00",
+        url: 'https://www.mizrahi-tefahot.co.il/',
+        steps: [
+          '<strong>אם יש עו"ש בבנק:</strong> כניסה לחשבון > הלוואות ומשכנתאות > המשכנתא שלי > טפסים ואישורים > הזמנת המסמך.',
+          '<strong>אם יש רק משכנתא בבנק:</strong> נכנסים לקישור "כניסה ללקוחות טפחות" באתר או באפליקציה ומזדהים עם קוד חד פעמי לנייד.'
+        ]
+      },
+      {
+        id: 'leumi',
+        name: 'לאומי',
+        phone: '*6062',
+        tel: 'tel:*6062',
+        hours: "א'-ה' 08:00–16:00",
+        url: 'https://www.leumi.co.il/',
+        steps: [
+          'נכנסים לחשבון באתר הבנק (עם שם משתמש וסיסמה).',
+          'בתפריט הימני לוחצים על <strong>הלוואות ומשכנתאות</strong> > <strong>הזמנת מסמכי משכנתאות</strong>.',
+          'בוחרים במסמך <strong>"אישור יתרות לסילוק"</strong> (המסמך יתקבל ביום המחרת בתא הדואר באתר האישי).'
+        ]
+      },
+      {
+        id: 'hapoalim',
+        name: 'בנק הפועלים',
+        phone: '*2401',
+        tel: 'tel:*2401',
+        hours: "א'-ה' 08:00–16:00",
+        url: 'https://www.bankhapoalim.co.il/',
+        steps: [
+          'נכנסים לחשבון באתר הבנק (לבעלי חשבון עו"ש בפועלים).',
+          'בוחרים באפשרות <strong>דוח פרטי משכנתאות</strong> ומאשרים קבלת דוח.',
+          'מקבלים מיד את הדוח בקובץ להדפסה או לשמירה במחשב.'
+        ]
+      },
+      {
+        id: 'discount',
+        name: 'דיסקונט',
+        phone: '*2009',
+        tel: 'tel:*2009',
+        hours: "א'-ה' 08:00–19:00 | ו' 08:00–13:00",
+        url: 'https://www.discountbank.co.il/',
+        steps: [
+          'כניסה לחשבונות פרטיים באתר הבנק (לבעלי עו"ש בדיסקונט).',
+          'בתפריט מימין בוחרים <strong>משכנתאות</strong>.',
+          'בדף הראשי לוחצים על <strong>"פירוט המשכנתא המלא כולל יתרה לסילוק (תדפיס)"</strong> ומורידים מיד.'
+        ]
+      },
+      {
+        id: 'mercantile',
+        name: 'מרכנתיל',
+        phone: '*3477',
+        tel: 'tel:*3477',
+        hours: "א', ג', ה' 08:30–13:45 | ב', ד' 08:30–13:00, 16:00–18:15",
+        url: 'https://www.mercantile.co.il/',
+        steps: [
+          'כניסה לחשבונות פרטיים באתר הבנק (לבעלי עו"ש במרכנתיל).',
+          'בתפריט מימין בוחרים <strong>משכנתאות</strong>.',
+          'בדף הראשי לוחצים על <strong>"פירוט המשכנתא המלא כולל יתרה לסילוק (תדפיס)"</strong> ומורידים מיד.'
+        ]
+      },
+      {
+        id: 'fibi',
+        name: 'הבינלאומי',
+        phone: '1-700-700-185 (שלוחה 2)',
+        tel: 'tel:1700700185',
+        hours: "א'-ה' 08:00–18:00",
+        url: 'https://www.fibi.co.il/',
+        steps: [
+          'ניתן לבקש דרך המוקד הטלפוני בשלוחה 2.',
+          'או דרך האתר האישי: תפריט ראשי > <strong>התכתבות עם בנקאי</strong> (בתחתית התפריט).'
+        ]
+      },
+      {
+        id: 'otsar',
+        name: 'אוצר החייל',
+        phone: '1-700-700-185 (שלוחה 2)',
+        tel: 'tel:1700700185',
+        hours: "א'-ה' 08:00–18:00",
+        url: 'https://online.bankotsar.co.il/',
+        steps: [
+          'ההנפקה מתבצעת דרך המוקד הטלפוני בלבד (קבוצת הבינלאומי — שלוחה 2).'
+        ]
+      },
+      {
+        id: 'massad',
+        name: 'מסד',
+        phone: '*3533',
+        tel: 'tel:*3533',
+        hours: "א'-ה' 08:00–18:00",
+        url: 'https://www.bankmassad.co.il/',
+        steps: [
+          'ההנפקה מתבצעת דרך המוקד הטלפוני בלבד.'
+        ]
+      },
+      {
+        id: 'pagi',
+        name: 'פאג"י',
+        phone: '*3360',
+        tel: 'tel:*3360',
+        hours: "א'-ה' 08:00–18:00",
+        url: 'https://www.pagi.co.il/',
+        steps: [
+          'ההנפקה מתבצעת דרך המוקד הטלפוני בלבד.'
+        ]
+      },
+      {
+        id: 'jerusalem',
+        name: 'בנק ירושלים',
+        phone: '076-8095115',
+        tel: 'tel:0768095115',
+        hours: "א', ג', ד' 08:30–14:30 | ב', ה' 09:00–14:00, 16:00–18:00",
+        url: 'https://www.bankjerusalem.co.il/',
+        steps: [
+          'ההנפקה מתבצעת דרך המוקד הטלפוני בלבד.'
+        ]
+      },
+      {
+        id: 'clal',
+        name: 'כלל מימון משכנתאות',
+        phone: '03-6251009',
+        tel: 'tel:036251009',
+        hours: "א'-ה' 09:00–15:00",
+        url: '',
+        steps: [
+          'ההנפקה מתבצעת דרך המוקד הטלפוני בלבד.'
+        ]
+      }
+    ];
+
+    let currentCategory = 'all';
+    let selectedBankId = 'mizrahi';
+
+    function renderBanks() {
+      const grid = document.getElementById('bankGrid');
+      grid.innerHTML = banksData.map(bank => `
+        <button
+          onclick="selectBank('${bank.id}')"
+          data-bank="${bank.id}"
+          class="bank-btn py-2.5 px-3 rounded-xl border text-xs sm:text-sm font-bold text-center transition ${
+            bank.id === selectedBankId
+              ? 'bank-active shadow-sm'
+              : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
+          }"
+        >
+          ${bank.name}
+        </button>
+      `).join('');
+      renderBankDetails();
+    }
+
+    function selectBank(bankId) {
+      selectedBankId = bankId;
+      document.querySelectorAll('.bank-btn').forEach(btn => {
+        if (btn.dataset.bank === bankId) {
+          btn.className = 'bank-btn py-2.5 px-3 rounded-xl border text-xs sm:text-sm font-bold text-center transition bank-active shadow-sm';
+        } else {
+          btn.className = 'bank-btn py-2.5 px-3 rounded-xl border text-xs sm:text-sm font-bold text-center transition bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200';
+        }
+      });
+      renderBankDetails();
+    }
+
+    function renderBankDetails() {
+      const bank = banksData.find(b => b.id === selectedBankId);
+      if (!bank) return;
+
+      const container = document.getElementById('bankDetails');
+      container.innerHTML = `
+        <div class="bg-blue-50/60 border border-blue-100 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-extrabold text-blue-950">🏦 ${bank.name}</h3>
+            <span class="text-xs font-semibold text-slate-600 bg-white px-2.5 py-1 rounded-lg border border-slate-200">
+              🕒 ${bank.hours}
+            </span>
+          </div>
+
+          <ol class="space-y-2 text-xs sm:text-sm text-slate-800 list-decimal list-inside">
+            ${bank.steps.map(s => `<li class="leading-relaxed">${s}</li>`).join('')}
+          </ol>
+
+          <div class="grid grid-cols-1 ${bank.url ? 'sm:grid-cols-2' : ''} gap-2.5 pt-2">
+            <a href="${bank.tel}"
+               class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3 px-4 rounded-xl transition shadow-sm">
+              <span>📞 חיוג למוקד: ${bank.phone}</span>
+            </a>
+            ${bank.url ? `
+              <a href="${bank.url}" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-2 bg-blue-900 hover:bg-blue-800 text-white font-bold text-sm py-3 px-4 rounded-xl transition shadow-sm">
+                <span>כניסה לאתר ${bank.name}</span>
+                <span>↗</span>
+              </a>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'cat-btn tab-active shrink-0 px-4 py-2 rounded-full text-sm font-bold border border-slate-200 transition';
+        } else {
+          btn.className = 'cat-btn shrink-0 px-4 py-2 rounded-full text-sm font-semibold text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 transition';
+        }
+      });
+      filterContent();
+    }
+
+    function selectRightType(type) {
+      document.querySelectorAll('.right-btn').forEach(btn => {
+        if (btn.dataset.right === type) {
+          btn.classList.add('subtab-active');
+          btn.classList.remove('bg-slate-50', 'text-slate-700');
+        } else {
+          btn.classList.remove('subtab-active');
+          btn.classList.add('bg-slate-50', 'text-slate-700');
+        }
+      });
+      document.querySelectorAll('.right-panel').forEach(panel => {
+        panel.classList.add('hidden');
+      });
+      const activePanel = document.getElementById('right-panel-' + type);
+      if (activePanel) activePanel.classList.remove('hidden');
+    }
+
+    function normalizeHebrew(str) {
+      return (str || '')
+        .toLowerCase()
+        .replace(/["'״׳\-]/g, '')
+        .trim();
+    }
+
+    function filterContent() {
+      const rawQuery = document.getElementById('searchInput').value;
+      const query = normalizeHebrew(rawQuery);
+      const clearBtn = document.getElementById('clearSearchBtn');
+      clearBtn.classList.toggle('hidden', rawQuery.length === 0);
+
+      const sections = document.querySelectorAll('.doc-section');
+      let visibleCount = 0;
+
+      sections.forEach(sec => {
+        const secCat = sec.dataset.category;
+        const matchesCat = (currentCategory === 'all' || secCat === currentCategory);
+
+        if (!matchesCat && query === '') {
+          sec.classList.add('hidden');
+          return;
+        }
+
+        if (query === '') {
+          sec.classList.remove('hidden');
+          sec.querySelectorAll('.searchable-card').forEach(c => c.classList.remove('hidden'));
+          visibleCount++;
+          return;
+        }
+
+        // Partial word matching across section text + keywords
+        const searchableText = normalizeHebrew(sec.innerText + ' ' + (sec.dataset.keywords || ''));
+        const tokens = query.split(/\s+/).filter(Boolean);
+        const matchesQuery = tokens.every(t => searchableText.includes(t));
+
+        if (matchesQuery && (currentCategory === 'all' || secCat === currentCategory || query.length >= 2)) {
+          sec.classList.remove('hidden');
+          visibleCount++;
+
+          // Auto-select matching sub-tab in "rights"
+          if (secCat === 'rights') {
+            if (query.includes('ירדנ') || query.includes('אריאל') || query.includes('שומרו') || query.includes('ספר') || query.includes('דף')) {
+              selectRightType('jordan');
+            } else if (query.includes('מנהל') || query.includes('יוש')) {
+              selectRightType('minhal');
+            } else if (query.includes('הסתד') || query.includes('רשות') || query.includes('חטיב') || query.includes('7')) {
+              selectRightType('histadrut');
+            } else if (query.includes('רמי')) {
+              selectRightType('rmi');
+            } else if (query.includes('טאב')) {
+              selectRightType('tabu');
+            }
+          }
+
+          // Auto-select matching bank in "payoff"
+          if (secCat === 'payoff') {
+            const matchedBank = banksData.find(b =>
+              normalizeHebrew(b.name).includes(query) ||
+              tokens.some(t => t.length >= 2 && normalizeHebrew(b.name).includes(t))
+            );
+            if (matchedBank) {
+              selectBank(matchedBank.id);
+            }
+          }
+
+          // Filter individual cards inside "zakaut"
+          const cards = sec.querySelectorAll('.searchable-card');
+          if (cards.length > 0) {
+            cards.forEach(card => {
+              const cardText = normalizeHebrew(card.innerText + ' ' + (card.dataset.keywords || ''));
+              const cardMatch = tokens.every(t => cardText.includes(t));
+              card.classList.toggle('hidden', !cardMatch);
+            });
+          }
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+
+      document.getElementById('noResults').classList.toggle('hidden', visibleCount > 0);
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      filterContent();
+    }
+
+    document.getElementById('searchInput').addEventListener('input', filterContent);
+
+    
+    const recommendedPros = [
+      { role: 'ביטוחים', name: 'אוריה יצחק', phone: '972556661708' },
+      { role: 'שיש למטבח', name: 'רוני אירלין', phone: '972527271092' },
+      { role: 'יועץ פנסיוני', name: 'איתן אחיטוב', phone: '972527700599' },
+      { role: 'עיצוב פנים', name: 'תהילה אינדיק', phone: '972525814901' },
+      { role: 'מזוזות ונגרות אמן', name: 'יוסף נייטה', phone: '972546426757' },
+      { role: 'כלכלת משפחה', name: 'אליס אהרוני', phone: '972506692048' },
+      { role: 'רואת חשבון', name: 'אורלי שליסר', phone: '972506736621' },
+      { role: 'ליווי משקיעים', name: 'מטר מרגלית', phone: '972542023014' },
+      { role: "צבע תיקונים וכו'", name: 'אסף ארדיטי', phone: '972525255497' },
+      { role: 'יועץ השקעות', name: 'אדריאן ברסקה', phone: '972507590593' },
+      { role: 'בדק בית ובניין', name: 'נדב אביטן', phone: '972503860602' },
+      { role: 'הובלות', name: 'מיכאל', phone: '972525207804' }
+    ];
+
+    function buildProWhatsAppUrl(pro) {
+      const msg = encodeURIComponent(`היי ${pro.name}, הגעתי אליך דרך המומלצים של עומר חפר בנושא ${pro.role}`);
+      if (pro.phone && pro.phone.trim() !== '') {
+        const cleanPhone = pro.phone.replace(/[^0-9]/g, '');
+        return `https://wa.me/${cleanPhone}?text=${msg}`;
+      }
+      return `https://wa.me/972508920501?text=${encodeURIComponent(`היי עומר, אשמח לפרטי הקשר והוואטסאפ של ${pro.name} (${pro.role})`)}`;
+    }
+
+    function renderRecommended() {
+      const container = document.getElementById('recommendedList');
+      if (!container) return;
+      container.innerHTML = recommendedPros.map(pro => {
+        const hasPhone = pro.phone && pro.phone.trim() !== '';
+        return `
+          <div class="searchable-card border border-slate-200 rounded-xl p-3.5 bg-slate-50/70 flex items-center justify-between gap-3" data-keywords="${pro.role} ${pro.name} וואטסאפ מומלצים">
+            <div>
+              <div class="text-xs font-bold text-blue-900">${pro.role}</div>
+              <div class="text-sm sm:text-base font-extrabold text-slate-900">${pro.name}</div>
+            </div>
+            <a href="${buildProWhatsAppUrl(pro)}" target="_blank" rel="noopener noreferrer"
+               class="shrink-0 inline-flex items-center gap-1.5 ${hasPhone ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-white hover:bg-slate-100 text-slate-800 border border-slate-300'} font-bold text-xs px-3 py-2 rounded-xl transition shadow-sm">
+              <span>💬</span>
+              <span>${hasPhone ? 'וואטסאפ' : 'בקשת לינק'}</span>
+            </a>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Initialize
+    renderBanks();
+    renderRecommended();
+  </script>
+</body>
+</html>
